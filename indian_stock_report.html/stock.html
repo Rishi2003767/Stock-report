@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Stock Market Report — Top 10 Blue-Chip Stocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  :root {
+    --bg: #000000;
+    --surface: #111111;
+    --surface-2: #1a1a1a;
+    --accent: #d4a843;
+    --accent-light: #e8c96a;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --text-primary: #e8e6e1;
+    --text-secondary: #9a9a9a;
+    --text-muted: #5e5e5e;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 50px;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(212, 168, 67, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(46, 204, 113, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .cover h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 58px;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+  }
+
+  .cover h1 span {
+    color: var(--accent);
+  }
+
+  .cover-sub {
+    font-size: 20px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.6s;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.8s;
+  }
+
+  .cover-meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  .cover-meta-item strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .cover-bse-graphic {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'DM Serif Display', serif;
+    font-size: 300px;
+    color: rgba(212, 168, 67, 0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* DISCLAIMER BAR */
+  .disclaimer-bar {
+    background: rgba(212, 168, 67, 0.06);
+    border: 1px solid rgba(212, 168, 67, 0.15);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-bottom: 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+  }
+
+  /* MARKET OVERVIEW */
+  .market-overview {
+    page-break-after: always;
+    padding-top: 20px;
+  }
+
+  .section-header {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 35px;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .overview-card .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .overview-card .value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text-primary);
+  }
+
+  .overview-card .change {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .change.up { color: var(--green); }
+  .change.down { color: var(--red); }
+
+  .sector-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+
+  .sector-table thead th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sector-table tbody td {
+    padding: 14px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(42, 42, 42, 0.5);
+    color: var(--text-secondary);
+  }
+
+  .sector-table tbody tr:hover {
+    background: rgba(212, 168, 67, 0.03);
+  }
+
+  /* STOCK CARDS */
+  .stock-section {
+    page-break-before: always;
+  }
+
+  .stock-section:first-of-type {
+    page-break-before: auto;
+  }
+
+  .stock-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 30px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .stock-card:nth-child(1) { animation-delay: 0.05s; }
+  .stock-card:nth-child(2) { animation-delay: 0.1s; }
+  .stock-card:nth-child(3) { animation-delay: 0.15s; }
+
+  .stock-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light), transparent);
+  }
+
+  .stock-rank {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    color: rgba(212, 168, 67, 0.08);
+    position: absolute;
+    top: 10px;
+    right: 24px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .stock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stock-name-block h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .stock-ticker {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .stock-price-block {
+    text-align: right;
+  }
+
+  .stock-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text-primary);
+  }
+
+  .stock-price-change {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .stock-profile {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+    font-weight: 300;
+  }
+
+  .stock-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .metric-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .metric-box .m-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .metric-box .m-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--text-primary);
+  }
+
+  .metric-box .m-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .fin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .fin-block {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .fin-block h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .fin-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(42, 42, 42, 0.4);
+  }
+
+  .fin-row:last-child { border-bottom: none; }
+
+  .fin-row .fl {
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .fin-row .fv {
+    color: var(--text-primary);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  .loss-tag {
+    display: inline-block;
+    background: rgba(231, 76, 60, 0.12);
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .gain-tag {
+    display: inline-block;
+    background: rgba(46, 204, 113, 0.12);
+    color: var(--green);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* FOOTER */
+  .report-footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding-bottom: 40px;
+  }
+
+  .report-footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    line-height: 2;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: #000000; }
+    .container { padding: 30px 40px; }
+    .stock-card { page-break-inside: avoid; }
+    .stock-section { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <div class="cover">
+    <div class="cover-bse-graphic">S</div>
+    <div class="cover-label">NSE &bull; BSE &bull; SENSEX &bull; NIFTY 50</div>
+    <h1>Indian Stock<br>Market <span>Report</span></h1>
+    <p class="cover-sub">A comprehensive analysis of 10 blue-chip equities listed on the National Stock Exchange of India</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        Published
+        <strong>July 2026</strong>
+      </div>
+      <div class="cover-meta-item">
+        Exchange
+        <strong>NSE / BSE India</strong>
+      </div>
+      <div class="cover-meta-item">
+        Index
+        <strong>NIFTY 50 / SENSEX</strong>
+      </div>
+      <div class="cover-meta-item">
+        Currency
+        <strong>INR (₹)</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MARKET OVERVIEW ==================== -->
+  <div class="market-overview">
+    <div class="disclaimer-bar">
+      DISCLAIMER: This report is generated for informational and educational purposes only. Stock prices, financials, and metrics shown are based on data available up to May 2025 and may not reflect current market conditions. This does not constitute investment advice. Always consult a SEBI-registered financial advisor before making investment decisions.
+    </div>
+
+    <h2 class="section-header">Indian Market Overview</h2>
+    <p class="section-sub">Key benchmark indicators and sector-wise performance snapshot — data as of early 2025</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="label">SENSEX</div>
+        <div class="value">78,674</div>
+        <div class="change up">▲ +8.6% YTD</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">NIFTY 50</div>
+        <div class="value">23,851</div>
+        <div class="change up">▲ +9.2% YTD</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">NIFTY Bank</div>
+        <div class="value">51,420</div>
+        <div class="change up">▲ +5.8% YTD</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">NIFTY IT</div>
+        <div class="value">38,210</div>
+        <div class="change up">▲ +21.4% YTD</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">India VIX</div>
+        <div class="value">13.42</div>
+        <div class="change down">▼ -18% (low volatility)</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">Market Cap (Total)</div>
+        <div class="value">₹412L Cr</div>
+        <div class="change up">▲ All-time high territory</div>
+      </div>
+    </div>
+
+    <table class="sector-table">
+      <thead>
+        <tr>
+          <th>Sector</th>
+          <th>Index</th>
+          <th>1Y Return</th>
+          <th>Top Stock by MCap</th>
+          <th>Trend</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Oil & Gas</td>
+          <td>Nifty Energy</td>
+          <td>+24.5%</td>
+          <td>Reliance Industries</td>
+          <td><span class="gain-tag">BULLISH</span></td>
+        </tr>
+        <tr>
+          <td>Information Technology</td>
+          <td>Nifty IT</td>
+          <td>+21.4%</td>
+          <td>TCS</td>
+          <td><span class="gain-tag">BULLISH</span></td>
+        </tr>
+        <tr>
+          <td>Banking & Financial</td>
+          <td>Nifty Bank</td>
+          <td>+5.8%</td>
+          <td>HDFC Bank</td>
+          <td><span class="gain-tag">MODERATE</span></td>
+        </tr>
+        <tr>
+          <td>FMCG</td>
+          <td>Nifty FMCG</td>
+          <td>+6.2%</td>
+          <td>Hindustan Unilever</td>
+          <td><span class="gain-tag">STABLE</span></td>
+        </tr>
+        <tr>
+          <td>Telecom</td>
+          <td>Nifty Telecom</td>
+          <td>+52.1%</td>
+          <td>Bharti Airtel</td>
+          <td><span class="gain-tag">STRONG</span></td>
+        </tr>
+        <tr>
+          <td>Consumer Goods</td>
+          <td>Nifty Consumption</td>
+          <td>+12.8%</td>
+          <td>ITC Limited</td>
+          <td><span class="gain-tag">MODERATE</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== STOCK 1 ==================== -->
+  <div class="stock-section">
+    <h2 class="section-header">Individual Stock Profiles</h2>
+    <p class="section-sub">Detailed enterprise profiles, financials, and risk analysis of 10 NIFTY 50 constituents</p>
+
+    <div class="stock-card">
+      <div class="stock-rank">01</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>Reliance Industries Limited</h3>
+          <div class="stock-ticker">NSE: RELIANCE &nbsp;|&nbsp; BSE: 500325 &nbsp;|&nbsp; Sector: Oil & Gas / Conglomerate</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹2,956.40</div>
+          <div class="stock-price-change change up">▲ +24.8% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        Reliance Industries Limited (RIL) is India's largest private sector company by revenue and market capitalisation. Founded by Dhirubhai Ambani in 1966, it operates across hydrocarbon exploration, petroleum refining, petrochemicals, retail (Reliance Retail), and digital services (Jio Platforms). Under Chairman Mukesh Ambani, RIL has pivoted aggressively toward new-energy, media, and technology. Jio serves over 450 million subscribers, making it India's largest telecom operator. The company reported consolidated revenue of ₹9.76 lakh crore in FY2024, making it one of the world's top 50 companies by revenue.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹20.0L Cr</div>
+          <div class="m-note">~$240B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">28.4x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹104.2</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">0.34%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹2,220–₹3,024</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Income Statement (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Revenue</span><span class="fv">9,76,541</span></div>
+          <div class="fin-row"><span class="fl">EBITDA</span><span class="fv">1,58,698</span></div>
+          <div class="fin-row"><span class="fl">Net Profit (PAT)</span><span class="fv">69,621</span></div>
+          <div class="fin-row"><span class="fl">Profit Margin</span><span class="fv">7.13%</span></div>
+          <div class="fin-row"><span class="fl">Debt/Equity</span><span class="fv">0.41</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Volatile oil prices</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">Capex intensity (₹1.5L Cr/yr)</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Telecom ARPU pressure</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Regulatory (petroleum duties)</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">New energy transition risk</span><span class="loss-tag">LONG-TERM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STOCK 2 ==================== -->
+    <div class="stock-card">
+      <div class="stock-rank">02</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>Tata Consultancy Services (TCS)</h3>
+          <div class="stock-ticker">NSE: TCS &nbsp;|&nbsp; BSE: 532540 &nbsp;|&nbsp; Sector: Information Technology</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹3,892.55</div>
+          <div class="stock-price-change change up">▲ +18.3% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        Tata Consultancy Services is India's largest IT services company and part of the Tata Group, one of India's oldest conglomerates (est. 1868). TCS provides consulting, technology, and outsourcing solutions to clients across banking, retail, manufacturing, and healthcare in 150+ locations across 46 countries. With over 600,000 employees (as of 2024), it is the world's largest IT employer. TCS pioneered the Global Delivery Model and is a leader in cloud migration, AI/ML services, and enterprise digital transformation. The company has consistently maintained industry-leading operating margins of 25–27%.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹14.1L Cr</div>
+          <div class="m-note">~$169B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">31.2x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹124.7</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">1.15%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹3,056–₹4,246</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Income Statement (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Revenue</span><span class="fv">2,40,893</span></div>
+          <div class="fin-row"><span class="fl">EBITDA</span><span class="fv">63,416</span></div>
+          <div class="fin-row"><span class="fl">Net Profit (PAT)</span><span class="fv">46,099</span></div>
+          <div class="fin-row"><span class="fl">Profit Margin</span><span class="fv">19.14%</span></div>
+          <div class="fin-row"><span class="fl">Debt/Equity</span><span class="fv">0.04</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">US/EU client spending slowdown</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">H-1B visa restrictions (US)</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">AI disruption to traditional IT</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Attrition rate pressure</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">INR appreciation impact</span><span class="loss-tag">LOW</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STOCK 3 ==================== -->
+    <div class="stock-card">
+      <div class="stock-rank">03</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>HDFC Bank Limited</h3>
+          <div class="stock-ticker">NSE: HDFCBANK &nbsp;|&nbsp; BSE: 500180 &nbsp;|&nbsp; Sector: Banking & Financial Services</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹1,622.30</div>
+          <div class="stock-price-change change up">▲ +5.6% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        HDFC Bank is India's largest private sector bank by assets and market capitalisation. Established in 1994 following the liberalisation of India's banking sector, it merged with its parent HDFC Ltd in July 2023 — creating one of the world's top 10 banks by market value. The bank serves over 68 million customers through 8,738 branches and has a dominant position in retail loans, credit cards, and digital banking. Under MD & CEO Sashidhar Jagdishan, HDFC Bank is focused on post-merger integration, maintaining asset quality, and growing its rural and semi-urban presence.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹12.4L Cr</div>
+          <div class="m-note">~$149B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">18.7x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹86.8</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">1.20%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹1,363–₹1,794</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Financial Highlights (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Income</span><span class="fv">2,90,262</span></div>
+          <div class="fin-row"><span class="fl">Net Interest Income</span><span class="fv">1,08,522</span></div>
+          <div class="fin-row"><span class="fl">Net Profit</span><span class="fv">60,812</span></div>
+          <div class="fin-row"><span class="fl">GNPA Ratio</span><span class="fv">1.24%</span></div>
+          <div class="fin-row"><span class="fl">CAR (Capital Adequacy)</span><span class="fv">18.8%</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Post-merger integration risk</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Liquidity coverage pressure</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Credit cost normalization</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">RBI regulatory tightening</span><span class="loss-tag">LOW</span></div>
+          <div class="fin-row"><span class="fl">Competition from fintechs</span><span class="loss-tag">LONG-TERM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STOCK 4 ==================== -->
+  <div class="stock-section">
+    <div class="stock-card">
+      <div class="stock-rank">04</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>Infosys Limited</h3>
+          <div class="stock-ticker">NSE: INFY &nbsp;|&nbsp; BSE: 500209 &nbsp;|&nbsp; Sector: Information Technology</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹1,534.80</div>
+          <div class="stock-price-change change up">▲ +22.1% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        Infosys is India's second-largest IT services firm, founded in 1981 by N.R. Narayana Murthy and six co-founders with an initial capital of just $250. Headquartered in Bengaluru, it operates in 56 countries with over 317,000 employees. Infosys is a pioneer in the Global Delivery Model and a leader in digital transformation through its platforms like Infosys Cobalt (cloud) and Topaz (AI). Under CEO Salil Parekh, the company has strengthened its capabilities in consulting, data analytics, and cybersecurity. It is listed on both the NYSE and NSE, serving clients across financial services, manufacturing, and retail sectors.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹6.4L Cr</div>
+          <div class="m-note">~$77B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">27.8x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹55.2</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">2.40%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹1,215–₹1,901</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Income Statement (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Revenue</span><span class="fv">1,53,670</span></div>
+          <div class="fin-row"><span class="fl">EBITDA</span><span class="fv">37,184</span></div>
+          <div class="fin-row"><span class="fl">Net Profit (PAT)</span><span class="fv">26,233</span></div>
+          <div class="fin-row"><span class="fl">Profit Margin</span><span class="fv">17.07%</span></div>
+          <div class="fin-row"><span class="fl">Debt/Equity</span><span class="fv">0.09</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Client budget cuts (BFSI)</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">Pricing pressure in commoditised IT</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Generative AI cannibalization</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Accounting/governance scrutiny</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Currency fluctuation (USD/INR)</span><span class="loss-tag">LOW</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STOCK 5 ==================== -->
+    <div class="stock-card">
+      <div class="stock-rank">05</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>ICICI Bank Limited</h3>
+          <div class="stock-ticker">NSE: ICICIBANK &nbsp;|&nbsp; BSE: 532174 &nbsp;|&nbsp; Sector: Banking & Financial Services</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹1,248.65</div>
+          <div class="stock-price-change change up">▲ +15.2% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        ICICI Bank is India's second-largest private sector bank by assets, established in 1994 by ICICI Ltd (Industrial Credit and Investment Corporation of India). With over 6,600 branches and 17,000+ ATMs, it serves more than 75 million customers. Under MD & CEO Sandeep Bakhshi, the bank has transformed its digital banking platform (iMobile Pay) and achieved industry-best asset quality. ICICI Bank has significant exposure across retail banking, corporate banking, treasury, and insurance (through subsidiaries ICICI Prudential Life and ICICI Lombard). It is known for its strong risk management and consistent profitability improvement since the 2018 NPA clean-up cycle.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹8.8L Cr</div>
+          <div class="m-note">~$106B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">19.4x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹64.4</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">0.80%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹956–₹1,362</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Financial Highlights (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Income</span><span class="fv">1,89,853</span></div>
+          <div class="fin-row"><span class="fl">Net Interest Income</span><span class="fv">69,448</span></div>
+          <div class="fin-row"><span class="fl">Net Profit</span><span class="fv">40,888</span></div>
+          <div class="fin-row"><span class="fl">GNPA Ratio</span><span class="fv">2.76%</span></div>
+          <div class="fin-row"><span class="fl">CAR (Capital Adequacy)</span><span class="fv">16.33%</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Unsecured retail loan growth</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">NIM compression (rate cuts)</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Competition from HDFC Bank</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Regulatory changes (RBI norms)</span><span class="loss-tag">LOW</span></div>
+          <div class="fin-row"><span class="fl">Credit concentration risk</span><span class="loss-tag">LOW</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STOCK 6 ==================== -->
+  <div class="stock-section">
+    <div class="stock-card">
+      <div class="stock-rank">06</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>Hindustan Unilever Limited</h3>
+          <div class="stock-ticker">NSE: HINDUNILVR &nbsp;|&nbsp; BSE: 500696 &nbsp;|&nbsp; Sector: FMCG / Consumer Goods</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹2,418.90</div>
+          <div class="stock-price-change change up">▲ +3.4% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        Hindustan Unilever (HUL) is India's largest fast-moving consumer goods (FMCG) company, with a heritage spanning over 90 years (incorporated 1933). A subsidiary of Unilever PLC, HUL's products reach 9 out of 10 Indian households through brands like Surf Excel, Dove, Lux, Lifebuoy, Bru, Kissan, and Brooke Bond. The company has a distribution network covering 8+ million outlets across India. Under CEO Rohit Jawa, HUL is focusing on premiumisation, rural penetration, and sustainability through its "Compass" strategy. The FMCG sector in India faces volume-growth headwinds due to inflationary pressures on rural consumers, but HUL's brand strength provides pricing power.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹5.7L Cr</div>
+          <div class="m-note">~$68B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">56.8x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹42.6</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">1.58%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹2,136–₹2,769</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Income Statement (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Revenue</span><span class="fv">61,092</span></div>
+          <div class="fin-row"><span class="fl">EBITDA</span><span class="fv">13,218</span></div>
+          <div class="fin-row"><span class="fl">Net Profit (PAT)</span><span class="fv">10,008</span></div>
+          <div class="fin-row"><span class="fl">Profit Margin</span><span class="fv">16.38%</span></div>
+          <div class="fin-row"><span class="fl">Debt/Equity</span><span class="fv">0.03</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Rural demand slowdown</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">Input cost inflation (palm oil)</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">D2C / local brand competition</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Volume vs. price mix risk</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Parent Unilever strategy shifts</span><span class="loss-tag">LOW</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STOCK 7 ==================== -->
+    <div class="stock-card">
+      <div class="stock-rank">07</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>Bharti Airtel Limited</h3>
+          <div class="stock-ticker">NSE: BHARTIARTL &nbsp;|&nbsp; BSE: 532454 &nbsp;|&nbsp; Sector: Telecommunications</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹1,586.40</div>
+          <div class="stock-price-change change up">▲ +52.1% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        Bharti Airtel is India's second-largest telecom operator and one of the world's largest mobile network operators, serving over 370 million customers across 17 countries in South Asia and Africa. Founded by Sunil Bharti Mittal in 1995, Airtel operates across mobile services, enterprise solutions, home services (Airtel Xstream), digital TV, and Airtel Payments Bank. Its Africa operations span 14 countries and contribute ~30% of revenue. Airtel has been a key beneficiary of tariff hikes in the Indian telecom market and has significantly invested in 5G rollout. Under CEO Gopal Vittal, the company focuses on premiumisation, ARPU growth, and digital services monetisation.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹9.5L Cr</div>
+          <div class="m-note">~$114B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">82.5x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹19.2</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">0.46%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹877–₹1,779</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Income Statement (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Revenue</span><span class="fv">1,51,486</span></div>
+          <div class="fin-row"><span class="fl">EBITDA</span><span class="fv">75,248</span></div>
+          <div class="fin-row"><span class="fl">Net Profit (PAT)</span><span class="fv">9,042</span></div>
+          <div class="fin-row"><span class="fl">Profit Margin</span><span class="fv">5.97%</span></div>
+          <div class="fin-row"><span class="fl">Net Debt</span><span class="fv">₹1.86L Cr</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">High debt leverage</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">5G capex intensity</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">AGR (Adjusted Gross Revenue) dues</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Africa currency/market volatility</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Competitive pricing pressure (Jio)</span><span class="loss-tag">MODERATE</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STOCK 8 ==================== -->
+  <div class="stock-section">
+    <div class="stock-card">
+      <div class="stock-rank">08</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>ITC Limited</h3>
+          <div class="stock-ticker">NSE: ITC &nbsp;|&nbsp; BSE: 500875 &nbsp;|&nbsp; Sector: Diversified / FMCG / Tobacco</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹467.25</div>
+          <div class="stock-price-change change up">▲ +12.8% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        ITC Limited is one of India's foremost multi-business conglomerates, established in 1910 as Imperial Tobacco Company of India. Today, ITC operates across five segments: FMCG (Aashirvaad, Sunfeast, Bingo!, Fiama), Hotels (ITC Hotels — recently demerged), Agri-Business, Paperboards & Packaging, and Cigarettes. The company derives ~40% of its revenue from cigarettes and ~28% from FMCG-others (non-tobacco). Under Chairman Sanjiv Puri, ITC has been aggressively growing its FMCG business to reduce tobacco dependence. ITC is also India's largest agri-business player, working with 4 million farmers. Its ESG credentials are among the strongest in India — carbon positive for 19 consecutive years.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹5.8L Cr</div>
+          <div class="m-note">~$70B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">28.9x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹16.2</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">3.12%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹399–₹528</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Income Statement (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Revenue</span><span class="fv">69,458</span></div>
+          <div class="fin-row"><span class="fl">EBITDA</span><span class="fv">22,432</span></div>
+          <div class="fin-row"><span class="fl">Net Profit (PAT)</span><span class="fv">19,477</span></div>
+          <div class="fin-row"><span class="fl">Profit Margin</span><span class="fv">28.04%</span></div>
+          <div class="fin-row"><span class="fl">Debt/Equity</span><span class="fv">0.01</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Tobacco regulation/tax hikes</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">FMCG margin dilution</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Hotel business cyclicality</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Legal challenges (tobacco lit.)</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Commodity price volatility</span><span class="loss-tag">LOW</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STOCK 9 ==================== -->
+    <div class="stock-card">
+      <div class="stock-rank">09</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>State Bank of India (SBI)</h3>
+          <div class="stock-ticker">NSE: SBIN &nbsp;|&nbsp; BSE: 500112 &nbsp;|&nbsp; Sector: Banking (Public Sector)</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹836.70</div>
+          <div class="stock-price-change change up">▲ +26.4% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        State Bank of India is the country's largest bank by assets, deposits, branches, customers, and employees. With roots tracing back to 1806 (Bank of Calcutta), SBI has over 22,500 branches, 65,000+ ATMs, and serves 500+ million customers — making it one of the world's largest banking networks. SBI has undergone a dramatic transformation under Chairman Dinesh Kumar Khara, with record profits, declining NPAs, and strong digital adoption (YONO app has 75+ million registered users). As a public sector undertaking (PSU), the Government of India holds ~57.5% stake. SBI plays a critical role in financial inclusion, government scheme disbursement, and priority sector lending.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹7.5L Cr</div>
+          <div class="m-note">~$90B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">10.2x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹82.0</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">1.80%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹555–₹912</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Financial Highlights (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Income</span><span class="fv">4,73,338</span></div>
+          <div class="fin-row"><span class="fl">Net Interest Income</span><span class="fv">1,59,531</span></div>
+          <div class="fin-row"><span class="fl">Net Profit</span><span class="fv">61,077</span></div>
+          <div class="fin-row"><span class="fl">GNPA Ratio</span><span class="fv">2.24%</span></div>
+          <div class="fin-row"><span class="fl">CAR (Capital Adequacy)</span><span class="fv">14.28%</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Government policy/political risk</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">Priority sector lending burden</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">PSU governance limitations</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Large borrower concentration</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Pension liability (retirees)</span><span class="loss-tag">LONG-TERM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STOCK 10 ==================== -->
+  <div class="stock-section">
+    <div class="stock-card">
+      <div class="stock-rank">10</div>
+      <div class="stock-header">
+        <div class="stock-name-block">
+          <h3>Wipro Limited</h3>
+          <div class="stock-ticker">NSE: WIPRO &nbsp;|&nbsp; BSE: 507685 &nbsp;|&nbsp; Sector: Information Technology</div>
+        </div>
+        <div class="stock-price-block">
+          <div class="stock-price">₹478.50</div>
+          <div class="stock-price-change change up">▲ +8.9% (1Y)</div>
+        </div>
+      </div>
+      <p class="stock-profile">
+        Wipro Limited is India's fourth-largest IT services company, founded in 1945 as Western India Vegetable Products Corporation by M.H. Hasham Premji. The company pivoted to IT under the leadership of Azim Premji in the 1980s. Today, under CEO Srini Pallia, Wipro provides IT consulting, business process services, and digital transformation solutions across 66 countries with 240,000+ employees. Wipro's key differentiators include its "Full-Stride Cloud Services" and "AI360" strategy, committing $1 billion to AI investment over three years. The company has faced challenges in revenue growth relative to peers, but has been restructuring under its "simplification" agenda to improve execution and margins.
+      </p>
+      <div class="stock-metrics">
+        <div class="metric-box">
+          <div class="m-label">Mkt Cap</div>
+          <div class="m-value">₹2.5L Cr</div>
+          <div class="m-note">~$30B</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">P/E Ratio</div>
+          <div class="m-value">22.6x</div>
+          <div class="m-note">TTM</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">EPS</div>
+          <div class="m-value">₹21.2</div>
+          <div class="m-note">Diluted</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">Div Yield</div>
+          <div class="m-value">0.20%</div>
+          <div class="m-note">FY2024</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">52W Range</div>
+          <div class="m-value">₹372–₹565</div>
+          <div class="m-note">NSE</div>
+        </div>
+      </div>
+      <div class="fin-grid">
+        <div class="fin-block">
+          <h4>Income Statement (FY2024, ₹ Cr)</h4>
+          <div class="fin-row"><span class="fl">Total Revenue</span><span class="fv">90,487</span></div>
+          <div class="fin-row"><span class="fl">EBITDA</span><span class="fv">17,018</span></div>
+          <div class="fin-row"><span class="fl">Net Profit (PAT)</span><span class="fv">11,046</span></div>
+          <div class="fin-row"><span class="fl">Profit Margin</span><span class="fv">12.21%</span></div>
+          <div class="fin-row"><span class="fl">Debt/Equity</span><span class="fv">0.22</span></div>
+        </div>
+        <div class="fin-block">
+          <h4>Key Risk Factors & Loss Exposure</h4>
+          <div class="fin-row"><span class="fl">Revenue growth underperformance</span><span class="loss-tag">HIGH</span></div>
+          <div class="fin-row"><span class="fl">Large deal win shortfall</span><span class="loss-tag">ELEVATED</span></div>
+          <div class="fin-row"><span class="fl">Leadership/strategy transition</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">Employee attrition spikes</span><span class="loss-tag">MODERATE</span></div>
+          <div class="fin-row"><span class="fl">AI disruption to BPO revenue</span><span class="loss-tag">LONG-TERM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUMMARY TABLE ==================== -->
+  <div class="stock-section">
+    <h2 class="section-header">Comparative Summary</h2>
+    <p class="section-sub">Side-by-side comparison of all 10 stocks at a glance</p>
+
+    <div style="overflow-x: auto;">
+      <table class="sector-table" style="min-width: 900px;">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Company</th>
+            <th>Sector</th>
+            <th>Price (₹)</th>
+            <th>Mkt Cap (₹ L Cr)</th>
+            <th>P/E</th>
+            <th>1Y Return</th>
+            <th>Risk Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td>Reliance Industries</td>
+            <td>Conglomerate</td>
+            <td>2,956</td>
+            <td>20.0</td>
+            <td>28.4x</td>
+            <td><span class="gain-tag">+24.8%</span></td>
+            <td><span class="loss-tag">HIGH CAPEX</span></td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td>TCS</td>
+            <td>IT Services</td>
+            <td>3,893</td>
+            <td>14.1</td>
+            <td>31.2x</td>
+            <td><span class="gain-tag">+18.3%</span></td>
+            <td><span class="loss-tag">AI DISRUPTION</span></td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td>HDFC Bank</td>
+            <td>Banking</td>
+            <td>1,622</td>
+            <td>12.4</td>
+            <td>18.7x</td>
+            <td><span class="gain-tag">+5.6%</span></td>
+            <td><span class="loss-tag">INTEGRATION</span></td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td>Infosys</td>
+            <td>IT Services</td>
+            <td>1,535</td>
+            <td>6.4</td>
+            <td>27.8x</td>
+            <td><span class="gain-tag">+22.1%</span></td>
+            <td><span class="loss-tag">PRICING</span></td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td>ICICI Bank</td>
+            <td>Banking</td>
+            <td>1,249</td>
+            <td>8.8</td>
+            <td>19.4x</td>
+            <td><span class="gain-tag">+15.2%</span></td>
+            <td><span class="loss-tag">UNSECURED</span></td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td>Hindustan Unilever</td>
+            <td>FMCG</td>
+            <td>2,419</td>
+            <td>5.7</td>
+            <td>56.8x</td>
+            <td><span class="gain-tag">+3.4%</span></td>
+            <td><span class="loss-tag">RURAL DEMAND</span></td>
+          </tr>
+          <tr>
+            <td>07</td>
+            <td>Bharti Airtel</td>
+            <td>Telecom</td>
+            <td>1,586</td>
+            <td>9.5</td>
+            <td>82.5x</td>
+            <td><span class="gain-tag">+52.1%</span></td>
+            <td><span class="loss-tag">HIGH DEBT</span></td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td>ITC Limited</td>
+            <td>Diversified</td>
+            <td>467</td>
+            <td>5.8</td>
+            <td>28.9x</td>
+            <td><span class="gain-tag">+12.8%</span></td>
+            <td><span class="loss-tag">REGULATION</span></td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td>State Bank of India</td>
+            <td>Banking (PSU)</td>
+            <td>837</td>
+            <td>7.5</td>
+            <td>10.2x</td>
+            <td><span class="gain-tag">+26.4%</span></td>
+            <td><span class="loss-tag">POLICY RISK</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Wipro</td>
+            <td>IT Services</td>
+            <td>479</td>
+            <td>2.5</td>
+            <td>22.6x</td>
+            <td><span class="gain-tag">+8.9%</span></td>
+            <td><span class="loss-tag">GROWTH LAG</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="report-footer">
+      <p>
+        INDIAN STOCK MARKET REPORT — JULY 2026 EDITION<br>
+        Data sourced from NSE, BSE, BSE India, and company annual reports.<br>
+        Financial figures are based on FY2024 (April 2023 – March 2024) filings.<br>
+        Stock prices are indicative and based on data available up to May 2025.<br>
+        This report does not constitute investment advice. Invest responsibly.<br>
+        Generated with MiMo — Xiaomi MiMo, developed by the Xiaomi LLM Core Team.
+      </p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
